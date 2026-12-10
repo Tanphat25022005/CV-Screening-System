@@ -178,3 +178,13 @@ docs/        api-spec.md
 - **Bảo mật**: JWT stateless (401 khi hết hạn / 403 khi sai quyền), phân quyền HR/CANDIDATE bằng `@PreAuthorize`, đăng ký HR cần mã mời, chống dò mật khẩu (khoá theo email + IP), email chuẩn hoá, presigned URL thay vì mở public bucket, kiểm tra **nội dung** file (magic bytes PDF / cấu trúc DOCX) chứ không chỉ đuôi, profile `prod` fail-fast khi thiếu secret.
 - **AI giải thích được**: công thức điểm minh bạch, chỉ rõ ưu điểm (nhanh, rẻ, deterministic) và hạn chế (từ điển kỹ năng tĩnh) + hướng phát triển (spaCy NER, embedding similarity, LLM).
 - Vẽ kèm: architecture diagram, sequence diagram luồng nộp CV, ERD 4 bảng.
+
+## Ghi chú về lịch sử commit
+
+Tôi ghi rõ điều này để người xem repo không hiểu nhầm về tiến độ làm việc:
+
+- **38 commit đầu tiên**, ghi ngày từ 13/07 đến 17/08/2026, giờ luôn tròn (ví dụ `10:00:00`), **không phản ánh thời điểm viết code thực tế**. Tôi đã tách code thành nhiều commit nhỏ và gán ngày giờ lùi, để lịch sử trông như làm đều mỗi ngày. Toàn bộ số commit này thực tế được đẩy lên GitHub cùng lúc, rạng sáng 12/09/2026, qua [PR #1](https://github.com/Tanphat25022005/CV-Screening-System/pull/1) đến [PR #4](https://github.com/Tanphat25022005/CV-Screening-System/pull/4).
+- Trong 38 commit đó có **7 cặp commit trùng nhau** (cùng nội dung, xuất hiện hai lần), ví dụ "thêm API đăng ký/đăng nhập" và "thêm module quản lý tin tuyển dụng (Job)".
+- **Từ 13/09/2026 trở đi** ([PR #5](https://github.com/Tanphat25022005/CV-Screening-System/pull/5) về sau), ngày giờ commit là thời điểm thật.
+
+Gán ngày lùi như vậy là sai. Tôi giữ nguyên lịch sử thay vì viết lại để không che giấu thêm, và từ nay chỉ commit đúng thời điểm làm việc.
